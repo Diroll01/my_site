@@ -1,0 +1,204 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEXORA — Регистрация</title>
+
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+
+    <style>
+        .auth-page {
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 70px 20px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 480px;
+            padding: 45px;
+            background: #302c21;
+        }
+
+        .auth-card h1 {
+            font-size: 38px;
+            font-weight: normal;
+            margin: 15px 0;
+        }
+
+        .auth-description {
+            color: #b7aa91;
+            margin-bottom: 35px;
+        }
+
+        .auth-form p {
+            margin-bottom: 20px;
+        }
+
+        .auth-form label {
+            display: block;
+            margin-bottom: 9px;
+            color: #c9b18b;
+        }
+
+        .auth-form input {
+            width: 100%;
+            padding: 15px;
+            background: #29261e;
+            border: 1px solid #625a48;
+            color: #f4eee3;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .auth-form input:focus {
+            border-color: #b99a69;
+        }
+
+        .auth-form ul {
+            color: #d99a82;
+            font-size: 13px;
+            padding-left: 18px;
+            margin-top: 8px;
+        }
+
+        .auth-form .helptext {
+            display: block;
+            color: #a99d87;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 15px;
+            background: #493024;
+            border: none;
+            color: #f4eee3;
+            font-family: inherit;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .auth-button:hover {
+            background: #63432f;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #b7aa91;
+        }
+
+        .auth-footer a {
+            color: #c9a678;
+            text-decoration: none;
+        }
+
+        .auth-error {
+            color: #d99a82;
+            font-size: 13px;
+            margin: 8px 0;
+        }
+
+        .auth-success {
+            color: #a9bd91;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="/" class="logo">NEXORA<span>.</span></a>
+
+    <nav class="navigation">
+        <a href="/">Главная</a>
+        <a href="/catalog/">Каталог</a>
+        <a href="/cart/">Корзина</a>
+    </nav>
+
+    <div class="header-actions">
+        <a href="/accounts/login/">Войти</a>
+    </div>
+</header>
+
+<main class="auth-page">
+
+    <div class="auth-card">
+
+        <span class="eyebrow">JOIN OUR COLLECTION</span>
+
+        <h1>Регистрация</h1>
+
+        <p class="auth-description">
+            Создайте аккаунт NEXORA и откройте
+            для себя мир аналогового звучания.
+        </p>
+
+        {% for message in messages %}
+            <p class="{% if message.tags == 'success' %}auth-success{% else %}auth-error{% endif %}">
+                {{ message }}
+            </p>
+        {% endfor %}
+
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="auth-error">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <p>
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="helptext">
+                            {{ field.help_text }}
+                        </small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <span class="auth-error">
+                            {{ error }}
+                        </span>
+                    {% endfor %}
+                </p>
+            {% endfor %}
+
+            <button type="submit" class="auth-button">
+                Создать аккаунт →
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            Уже есть аккаунт?
+            <a href="{% url 'login' %}">Войти</a>
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

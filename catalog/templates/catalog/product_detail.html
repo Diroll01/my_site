@@ -1,0 +1,94 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ product.name }} — NEXORA</title>
+
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+
+    <header class="header">
+        <a href="/" class="logo">NEXORA<span>.</span></a>
+
+        <nav class="navigation">
+            <a href="/">Главная</a>
+            <a href="/catalog/">Пластинки</a>
+            <a href="#">Проигрыватели</a>
+            <a href="#">Аксессуары</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="#">Поиск</a>
+            <a href="#">Корзина</a>
+        </div>
+    </header>
+
+    <main class="product-detail">
+
+        <a href="/catalog/" class="back-link">
+            ← Вернуться в каталог
+        </a>
+
+        <div class="detail-layout">
+
+            <div class="detail-image">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}"
+                         alt="{{ product.name }}">
+                {% else %}
+                    <div class="no-image">
+                        Фото скоро появится
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="detail-info">
+
+                <span class="eyebrow">
+                    {{ product.category.name }}
+                </span>
+
+                <h1>{{ product.name }}</h1>
+
+                <p class="detail-price">
+                    {{ product.price }} ₽
+                </p>
+
+                <div class="detail-description">
+                    {{ product.description }}
+                </div>
+
+                <p class="stock-info">
+                    {% if product.stock > 0 %}
+                        В наличии: {{ product.stock }} шт.
+                    {% else %}
+                        Нет в наличии
+                    {% endif %}
+                </p>
+
+                <form method="POST"
+                      action="{% url 'add_to_cart' product.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="detail-button"
+                            {% if product.stock == 0 %}disabled{% endif %}>
+                        Добавить в корзину
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,312 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEXORA — Личный кабинет</title>
+
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+
+    <style>
+        .profile-page {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 70px 30px;
+        }
+
+        .profile-heading {
+            margin-bottom: 45px;
+        }
+
+        .profile-heading h1 {
+            font-size: 46px;
+            font-weight: normal;
+            margin: 15px 0;
+        }
+
+        .profile-heading p {
+            color: #b7aa91;
+        }
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .profile-card,
+        .orders-card {
+            background: #302c21;
+            padding: 30px;
+        }
+
+        .profile-avatar {
+            width: 75px;
+            height: 75px;
+            border: 1px solid #806c4d;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            color: #c9a678;
+            margin-bottom: 25px;
+        }
+
+        .profile-card h2 {
+            font-size: 25px;
+            font-weight: normal;
+            margin-bottom: 10px;
+            word-break: break-word;
+        }
+
+        .profile-email {
+            color: #a99d87;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-divider {
+            height: 1px;
+            background: #514939;
+            margin: 25px 0;
+        }
+
+        .profile-label {
+            color: #a99d87;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .profile-value {
+            color: #eee5d5;
+            margin-bottom: 20px;
+        }
+
+        .logout-button {
+            display: block;
+            text-align: center;
+            padding: 14px;
+            background: #493024;
+            color: #f4eee3;
+            text-decoration: none;
+            margin-top: 25px;
+            transition: 0.3s;
+        }
+
+        .logout-button:hover {
+            background: #63432f;
+        }
+
+        .orders-card h2 {
+            font-size: 27px;
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        .order-item {
+            padding: 22px 0;
+            border-top: 1px solid #514939;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .order-number {
+            font-size: 18px;
+            color: #eee5d5;
+        }
+
+        .order-date {
+            color: #a99d87;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .order-status {
+            color: #c9a678;
+            font-size: 13px;
+        }
+
+        .order-total {
+            font-size: 19px;
+            color: #eee5d5;
+            font-weight: bold;
+        }
+
+        .order-products {
+            color: #b7aa91;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .empty-orders {
+            text-align: center;
+            padding: 45px 15px;
+            color: #b7aa91;
+        }
+
+        .empty-orders a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #c9a678;
+            text-decoration: none;
+        }
+
+        @media (max-width: 750px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-heading h1 {
+                font-size: 36px;
+            }
+
+            .profile-page {
+                padding: 45px 20px;
+            }
+
+            .order-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="/" class="logo">NEXORA<span>.</span></a>
+
+    <nav class="navigation">
+        <a href="/">Главная</a>
+        <a href="/catalog/">Каталог</a>
+        <a href="/cart/">Корзина</a>
+    </nav>
+
+    <div class="header-actions">
+        <a href="{% url 'profile' %}">Мой профиль</a>
+    </div>
+</header>
+
+<main class="profile-page">
+
+    <div class="profile-heading">
+        <span class="eyebrow">YOUR PERSONAL SPACE</span>
+
+        <h1>Личный кабинет</h1>
+
+        <p>Добро пожаловать в вашу коллекцию NEXORA.</p>
+    </div>
+
+    <div class="profile-layout">
+
+        <!-- Информация пользователя -->
+        <aside class="profile-card">
+
+            <div class="profile-avatar">
+                {{ request.user.username|first|upper }}
+            </div>
+
+            <h2>{{ request.user.username }}</h2>
+
+            <p class="profile-email">
+                {% if request.user.email %}
+                    {{ request.user.email }}
+                {% else %}
+                    Email не указан
+                {% endif %}
+            </p>
+
+            <div class="profile-divider"></div>
+
+            <p class="profile-label">Имя пользователя</p>
+            <p class="profile-value">
+                {{ request.user.username }}
+            </p>
+
+            <p class="profile-label">Дата регистрации</p>
+            <p class="profile-value">
+                {{ request.user.date_joined|date:"d.m.Y" }}
+            </p>
+
+            <a href="{% url 'logout' %}" class="logout-button">
+                Выйти из аккаунта →
+            </a>
+
+        </aside>
+
+        <!-- История заказов -->
+        <section class="orders-card">
+
+            <h2>История заказов</h2>
+
+            {% for order in orders %}
+
+                <div class="order-item">
+
+                    <div class="order-header">
+
+                        <div>
+                            <div class="order-number">
+                                Заказ №{{ order.id }}
+                            </div>
+
+                            <div class="order-date">
+                                {{ order.created_at|date:"d.m.Y H:i" }}
+                            </div>
+                        </div>
+
+                        <div class="order-status">
+                            {{ order.get_status_display }}
+                        </div>
+
+                    </div>
+
+                    <div class="order-products">
+                        {% for item in order.items.all %}
+                            <div>
+                                {{ item.product_name }} × {{ item.quantity }}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="profile-divider"></div>
+
+                    <div class="order-total">
+                        Итого: {{ order.total_price }} ₽
+                    </div>
+<a href="{% url 'order_detail' order.id %}"
+   class="order-detail-button">
+    Подробнее →
+</a>
+                </div>
+
+            {% empty %}
+
+                <div class="empty-orders">
+                    <p>Вы пока не совершали покупок.</p>
+
+                    <a href="/catalog/">
+                        Перейти в каталог →
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </div>
+
+</main>
+
+</body>
+</html>

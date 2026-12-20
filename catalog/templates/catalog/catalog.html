@@ -1,0 +1,194 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Каталог — NEXORA</title>
+
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+
+    <header class="header">
+        <a href="/" class="logo">NEXORA<span>.</span></a>
+
+        <nav class="navigation">
+            <a href="/">Главная</a>
+            <a href="/catalog/">Пластинки</a>
+            <a href="#">Проигрыватели</a>
+            <a href="#">Аксессуары</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="/catalog/">Каталог</a>
+            <a href="#">Корзина</a>
+        </div>
+    </header>
+
+    <main class="products catalog-page">
+
+        <div class="catalog-heading">
+            <span class="eyebrow">OUR COLLECTION</span>
+            <h1>Каталог товаров</h1>
+            <p>
+                Найдите музыку и технику,
+                которая станет частью вашей коллекции.
+            </p>
+        </div>
+
+        <!-- Поиск -->
+        <form method="GET" class="catalog-search">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Название альбома, исполнитель или товар..."
+                value="{{ search_query }}"
+            >
+
+            <input
+                type="hidden"
+                name="category"
+                value="{{ selected_category }}"
+            >
+
+            <input
+                type="hidden"
+                name="sort"
+                value="{{ selected_sort }}"
+            >
+
+            <button type="submit">Найти →</button>
+
+        </form>
+
+        <!-- Категории -->
+        <div class="catalog-categories">
+
+            <a href="/catalog/"
+               class="filter-link {% if not selected_category %}active{% endif %}">
+                Все товары
+            </a>
+
+            {% for category in categories %}
+
+                <a href="?category={{ category.slug }}"
+                   class="filter-link {% if selected_category == category.slug %}active{% endif %}">
+                    {{ category.name }}
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Панель сортировки -->
+        <div class="catalog-toolbar">
+
+            <div class="catalog-count">
+                Наша коллекция
+            </div>
+
+            <form method="GET" class="sort-form">
+
+                <input type="hidden" name="q" value="{{ search_query }}">
+                <input type="hidden" name="category" value="{{ selected_category }}">
+
+                <label for="sort">Сортировка:</label>
+
+                <select name="sort" id="sort">
+                    <option value="default"
+                        {% if selected_sort == 'default' %}selected{% endif %}>
+                        По умолчанию
+                    </option>
+
+                    <option value="price_asc"
+                        {% if selected_sort == 'price_asc' %}selected{% endif %}>
+                        Сначала дешевле
+                    </option>
+
+                    <option value="price_desc"
+                        {% if selected_sort == 'price_desc' %}selected{% endif %}>
+                        Сначала дороже
+                    </option>
+
+                    <option value="name"
+                        {% if selected_sort == 'name' %}selected{% endif %}>
+                        По названию
+                    </option>
+                </select>
+
+                <button type="submit">Применить</button>
+
+            </form>
+
+        </div>
+
+        <!-- Товары -->
+        <div class="product-grid">
+
+            {% for product in products %}
+
+                <article class="product-card">
+
+                    <div class="product-image">
+
+                        {% if product.image %}
+                            <img
+                                src="{{ product.image.url }}"
+                                alt="{{ product.name }}"
+                                loading="lazy"
+                            >
+                        {% else %}
+                            <div class="no-image">
+                                Фото скоро появится
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <span class="product-category">
+                            {{ product.category.name }}
+                        </span>
+
+                        <h3>{{ product.name }}</h3>
+
+                        <p class="product-price">
+                            {{ product.price }} ₽
+                        </p>
+
+                        <a href="{% url 'product_detail' product.slug %}"
+                            class="product-button">
+                             Подробнее →
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="catalog-empty">
+                    <span>♪</span>
+                    <h3>Пока ничего не найдено</h3>
+                    <p>
+                        Попробуйте изменить поисковый запрос
+                        или выбрать другую категорию.
+                    </p>
+                    <a href="/catalog/" class="product-button">
+                        Вернуться в каталог
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+</body>
+</html>

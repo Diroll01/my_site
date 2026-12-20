@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказ оформлен | NEXORA</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #29261d;
+            color: #f3eee5;
+            font-family: Georgia, serif;
+        }
+
+        header {
+            height: 85px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #39352b;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        header a {
+            color: #eee5d7;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 90px auto;
+            padding: 0 25px;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 75px;
+            height: 75px;
+            border: 1px solid #b69a72;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: #c4a77d;
+            font-size: 35px;
+        }
+
+        .eyebrow {
+            color: #b69a72;
+            letter-spacing: 4px;
+            font-size: 11px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 43px;
+            font-weight: normal;
+            margin-bottom: 18px;
+        }
+
+        .subtitle {
+            color: #aaa092;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .order-card {
+            background: #332f25;
+            padding: 35px;
+            margin-top: 45px;
+            text-align: left;
+        }
+
+        .order-number {
+            color: #c4a77d;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-size: 23px;
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 15px 0;
+            border-bottom: 1px solid #514a3c;
+            color: #c5bbaa;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 25px;
+            font-size: 21px;
+        }
+
+        .total strong {
+            color: #f3eee5;
+        }
+
+        .status {
+            margin-top: 25px;
+            color: #c4a77d;
+            font-size: 14px;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 17px 35px;
+            background: #38291e;
+            color: #f3eee5;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #51402d;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 0 5%;
+            }
+
+            header a {
+                margin-left: 10px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .order-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NEXORA.</div>
+
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/catalog/">Каталог</a>
+        <a href="/cart/">Корзина</a>
+    </nav>
+</header>
+
+<main>
+
+    <div class="success-icon">✓</div>
+
+    <div class="eyebrow">YOUR COLLECTION</div>
+
+    <h1>Заказ успешно оформлен!</h1>
+
+    <p class="subtitle">
+        Спасибо за покупку! Ваш заказ принят и ожидает обработки.
+    </p>
+
+    <section class="order-card">
+
+        <div class="order-number">
+            Номер заказа: №{{ order.id }}
+        </div>
+
+        <h2>Состав заказа</h2>
+
+        {% for item in order.items.all %}
+            <div class="item">
+                <span>
+                    {{ item.product_name }} × {{ item.quantity }}
+                </span>
+
+                <span>
+                    {{ item.get_total }} ₽
+                </span>
+            </div>
+        {% endfor %}
+
+        <div class="total">
+            <span>Итого</span>
+            <strong>{{ order.total_price }} ₽</strong>
+        </div>
+
+        <div class="status">
+            Статус заказа: {{ order.get_status_display }}
+        </div>
+
+    </section>
+
+    <a href="/catalog/" class="button">
+        Вернуться в каталог →
+    </a>
+
+</main>
+
+</body>
+</html>

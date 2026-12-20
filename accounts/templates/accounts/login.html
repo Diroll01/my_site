@@ -1,0 +1,172 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA — Вход</title>
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+
+    <style>
+        .auth-page {
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 70px 20px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 45px;
+            background: #302c21;
+        }
+
+        .auth-card h1 {
+            font-size: 38px;
+            font-weight: normal;
+            margin: 15px 0;
+        }
+
+        .auth-description {
+            color: #b7aa91;
+            margin-bottom: 35px;
+        }
+
+        .auth-form p {
+            margin-bottom: 22px;
+        }
+
+        .auth-form label {
+            display: block;
+            margin-bottom: 9px;
+            color: #c9b18b;
+        }
+
+        .auth-form input {
+            width: 100%;
+            padding: 15px;
+            background: #29261e;
+            border: 1px solid #625a48;
+            color: #f4eee3;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .auth-form input:focus {
+            border-color: #b99a69;
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 15px;
+            background: #493024;
+            border: none;
+            color: #f4eee3;
+            font-family: inherit;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .auth-button:hover {
+            background: #63432f;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #b7aa91;
+        }
+
+        .auth-footer a {
+            color: #c9a678;
+            text-decoration: none;
+        }
+
+        .auth-error {
+            color: #d99a82;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="/" class="logo">NEXORA<span>.</span></a>
+
+    <nav class="navigation">
+        <a href="/">Главная</a>
+        <a href="/catalog/">Каталог</a>
+        <a href="/cart/">Корзина</a>
+    </nav>
+
+    <div class="header-actions">
+        <a href="/accounts/register/">Регистрация</a>
+    </div>
+</header>
+
+<main class="auth-page">
+
+    <div class="auth-card">
+
+        <span class="eyebrow">WELCOME BACK</span>
+
+        <h1>С возвращением</h1>
+
+        <p class="auth-description">
+            Войдите в свой аккаунт NEXORA,
+            чтобы продолжить покупки.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="auth-error">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <p>
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.errors %}
+                        {{ field.errors }}
+                    {% endif %}
+                </p>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="auth-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="auth-button">
+                Войти в аккаунт →
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            Нет аккаунта?
+            <a href="{% url 'register' %}">Зарегистрироваться</a>
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

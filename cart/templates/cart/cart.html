@@ -1,0 +1,154 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Корзина — NEXORA</title>
+
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+
+    <header class="header">
+        <a href="/" class="logo">NEXORA<span>.</span></a>
+
+        <nav class="navigation">
+            <a href="/">Главная</a>
+            <a href="/catalog/">Пластинки</a>
+            <a href="#">Проигрыватели</a>
+            <a href="#">Аксессуары</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="/catalog/">Каталог</a>
+            <a href="/cart/">Корзина</a>
+        </div>
+    </header>
+
+    <main class="cart-page">
+
+        <span class="eyebrow">YOUR COLLECTION</span>
+        <h1>Корзина</h1>
+
+        {% if cart_items %}
+
+            <div class="cart-layout">
+
+                <div class="cart-items">
+
+                    {% for item in cart_items %}
+
+                        <article class="cart-item">
+
+                            <div class="cart-item-image">
+                                {% if item.product.image %}
+                                    <img src="{{ item.product.image.url }}"
+                                         alt="{{ item.product.name }}">
+                                {% endif %}
+                            </div>
+
+                            <div class="cart-item-info">
+
+                                <span class="product-category">
+                                    {{ item.product.category.name }}
+                                </span>
+
+                                <h3>{{ item.product.name }}</h3>
+
+                                <p>{{ item.product.price }} ₽</p>
+
+                                <div class="cart-controls">
+
+                                    <form method="POST"
+                                          action="{% url 'update_cart' item.product.id %}">
+                                        {% csrf_token %}
+
+                                        <input type="number"
+                                               name="quantity"
+                                               value="{{ item.quantity }}"
+                                               min="1"
+                                               max="{{ item.product.stock }}">
+
+                                        <button type="submit">
+                                            Обновить
+                                        </button>
+                                    </form>
+
+                                    <form method="POST"
+                                          action="{% url 'remove_from_cart' item.product.id %}">
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="remove-button">
+                                            Удалить
+                                        </button>
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                            <div class="cart-subtotal">
+                                {{ item.subtotal }} ₽
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+                <aside class="cart-summary">
+
+                    <h2>Ваш заказ</h2>
+
+                    <div class="summary-row">
+                        <span>Товары</span>
+                        <span>{{ total_price }} ₽</span>
+                    </div>
+
+                    <div class="summary-row total">
+                        <span>Итого</span>
+                        <span>{{ total_price }} ₽</span>
+                    </div>
+
+                <form method="POST" action="{% url 'checkout' %}">
+                    {% csrf_token %}
+                    
+                    <button type="submit" class="checkout-button">
+                        Оформить заказ →
+                    </button>
+                </form>
+
+                    <a href="/catalog/" class="continue-shopping">
+                        Продолжить покупки
+                    </a>
+
+                </aside>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-cart">
+                <h2>Ваша корзина пока пуста</h2>
+
+                <p>
+                    Самое время найти что-нибудь
+                    интересное для своей коллекции.
+                </p>
+
+                <a href="/catalog/" class="product-button">
+                    Перейти в каталог →
+                </a>
+            </div>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>
